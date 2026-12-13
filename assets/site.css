@@ -1,0 +1,290 @@
+/* Battalion & Co site stylesheet ("Paraph" design system). Tokens first, then components. */
+@font-face{font-family:"Instrument Serif";font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:500;font-display:swap;src:url(/assets/fonts/manrope-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:600;font-display:swap;src:url(/assets/fonts/manrope-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:400;font-display:swap;src:url(/assets/fonts/hanken-grotesk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:500;font-display:swap;src:url(/assets/fonts/hanken-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:600;font-display:swap;src:url(/assets/fonts/hanken-grotesk-latin-600-normal.woff2) format("woff2")}
+
+:root{
+  --navy:#0f1e45;
+  --paper:#efece4;
+  --paper-deep:#e4e0d5;
+  --white:#ffffff;
+  --ink:#0c0c0d;
+  --grey:#55565a;
+  --line:rgba(12,12,13,.22);
+  --soft-on-navy:rgba(239,236,228,.78);
+  --line-on-navy:rgba(239,236,228,.25);
+  --serif:"Instrument Serif","Times New Roman",serif;
+  --logo:"Manrope","Hanken Grotesk",system-ui,sans-serif;
+  --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --gutter:clamp(20px,4.4vw,64px);
+  /* type scale */
+  --t-display:clamp(44px,min(6.6vw,12.5vh),116px);
+  --t-display-s:clamp(40px,min(5.6vw,10.5vh),96px);
+  --t-list:clamp(30px,4vw,64px);
+  --t-figure:clamp(96px,12vw,184px);
+  --t-contact:clamp(34px,5vw,80px);
+  --t-doc:clamp(26px,3.2vw,48px);
+  --t-quote:clamp(26px,3vw,44px);
+  --t-lead-serif:clamp(28px,2.8vw,42px);
+  --t-h3:clamp(28px,2.6vw,38px);
+  --t-h2:clamp(26px,2.4vw,36px);
+  --t-eyebrow:clamp(20px,1.8vw,26px);
+  --t-lead:clamp(18px,1.45vw,21px);
+  --t-body:18px;
+  --t-small:15px;
+  --t-label:13px;
+  /* spacing scale */
+  --s1:8px;--s2:12px;--s3:18px;--s4:24px;--s5:36px;--s6:56px;--s7:88px;--s8:128px;
+  /* grid: 12 columns, 24px gutters, max 1480px */
+  --cols:repeat(12,minmax(0,1fr));
+  --col-gap:24px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+a{color:inherit;text-underline-offset:.16em;text-decoration-thickness:1px}
+a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+h1,h2,h3,p,ul,ol{margin:0;font-weight:400}
+ul,ol{padding:0;list-style:none}
+mark{background:none;color:inherit}
+.wrap{max-width:1300px;margin:0 auto;padding:0 var(--gutter)}
+
+/* Masthead */
+.masthead{position:relative}
+header .wrap{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 32px;padding-top:28px;padding-bottom:12px}
+.brand{display:inline-flex;align-items:center;gap:14px;color:var(--navy);font-family:var(--logo);text-decoration:none;white-space:nowrap;line-height:1}
+.brand .m{display:flex;align-items:center;justify-content:center;width:42px;height:42px;background:var(--navy);color:var(--white);font-weight:600;font-size:19px;letter-spacing:-.06em}
+.brand .m span{font-weight:500;opacity:.65;margin-left:1px}
+.brand .w{font-weight:600;font-size:15px;letter-spacing:.3em;text-transform:uppercase}
+.lockup{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.est{font-family:var(--sans);font-weight:600;font-size:11px;letter-spacing:.2em;text-transform:uppercase;line-height:1;color:var(--grey)}
+footer .est{color:var(--soft-on-navy)}
+nav{display:flex;gap:clamp(18px,2.6vw,36px);font-size:15px;font-weight:500}
+nav a{text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+nav a:hover,nav a[aria-current]{border-bottom-color:currentColor}
+
+.hero{padding-top:clamp(36px,min(5vw,7vh),76px);padding-bottom:clamp(98px,8.2vw,138px);display:grid;grid-template-columns:var(--cols);column-gap:var(--col-gap)}
+.hero>*{grid-column:1/-1}
+.eyebrow{max-width:40em;font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;line-height:1.5;color:var(--navy);margin-bottom:clamp(14px,1.6vw,24px)}
+h1{font-family:var(--serif);font-size:var(--t-display);line-height:.93;letter-spacing:-.022em;text-wrap:balance}
+.page-brokers h1{font-size:var(--t-display-s)}
+h1 em{font-style:normal;background:var(--navy);color:var(--paper);padding:0 .14em .02em;margin:0 .02em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h1{line-height:1.06}
+.hero .lead{grid-column:1/7;font-size:var(--t-lead);line-height:1.5;margin-top:clamp(24px,2.4vw,36px)}
+.hero .btn{grid-column:1/6;justify-self:start;margin-top:32px}
+
+/* The paraph: one pen line that rules off the hero and signs it */
+.flourish{position:absolute;right:0;bottom:clamp(4px,1vw,16px);width:1500px;height:188px;fill:none;stroke:var(--navy);stroke-width:2.5;stroke-linecap:round;pointer-events:none;overflow:visible}
+.flourish path{stroke-dasharray:1;stroke-dashoffset:1;animation:sign 2.6s cubic-bezier(.5,.05,.2,1) .1s forwards}
+@keyframes sign{to{stroke-dashoffset:0}}
+
+/* Buttons and links */
+.btn{display:inline-flex;align-items:center;gap:1em;text-decoration:none;font-weight:600;font-size:15px;padding:18px 26px;background:var(--navy);color:var(--paper);border:1.5px solid var(--navy);transition:background .18s,color .18s}
+.btn::after{content:"\2192";transition:transform .18s}
+.btn:hover{background:transparent;color:var(--navy)}
+.btn:hover::after{transform:translateX(5px)}
+.more{font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;border-bottom:1.5px solid currentColor;padding-bottom:4px}
+.more::after{content:"\2192";display:inline-block;margin-left:.7em;transition:transform .18s}
+.more:hover::after{transform:translateX(5px)}
+
+/* Sections */
+section{padding:clamp(32px,3.6vw,56px) 0}
+main>section:first-child{padding-top:clamp(20px,2vw,32px)}
+section>.wrap{display:grid;grid-template-columns:var(--cols);column-gap:var(--col-gap)}
+h2{grid-column:1/4;font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;line-height:1.5;color:var(--navy);display:flex;align-items:center;gap:12px;align-self:start;padding-top:.5em}
+h2::before{content:"";width:22px;height:10px;background:var(--navy);flex:none}
+.body{grid-column:4/-1}
+.body>*+*{margin-top:18px}
+.body p{max-width:40em}
+h3{font-family:var(--serif);font-size:var(--t-h3);line-height:1.08;letter-spacing:-.01em}
+.muted{color:var(--grey)}
+.note{font-size:15px;color:var(--grey)}
+
+/* Home: the list of services is the page */
+.wide>.wrap{display:block}
+.wide h2{margin-bottom:clamp(16px,1.8vw,26px)}
+.schedule .row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"when when" "title link" "desc .";align-items:end;column-gap:40px;padding:clamp(20px,2.2vw,32px) 0 clamp(22px,2.4vw,34px);border-top:1.5px solid var(--ink);margin:0}
+.schedule .row:last-child{border-bottom:1.5px solid var(--ink)}
+.schedule .row>div{display:contents}
+.schedule h3{grid-area:title;font-size:var(--t-list);line-height:.98;letter-spacing:-.02em;max-width:13em;transition:color .2s}
+.schedule .row:hover h3{color:var(--navy)}
+.schedule .price{grid-area:price;justify-self:end}
+.schedule h3+.muted{grid-area:desc;margin-top:18px;max-width:32em}
+.schedule .price+.muted{grid-area:pnote;justify-self:end;margin-top:18px;font-size:15px}
+.schedule .more{grid-area:link;justify-self:end;margin-bottom:.9em}
+.when{grid-area:when;font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;line-height:1.5;color:var(--grey);margin-bottom:14px}
+.price{font-family:var(--serif);font-size:var(--t-list);line-height:.98;letter-spacing:-.02em;color:var(--navy);white-space:nowrap}
+.price small{font-size:.42em;letter-spacing:0;margin-right:.3em;color:var(--ink)}
+
+/* Home: principles */
+.principles{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,3vw,44px) 48px}
+.principles li{margin:0;color:var(--grey);max-width:24em}
+.principles strong{display:block;font-family:var(--serif);font-weight:400;font-size:var(--t-lead-serif);line-height:1.05;letter-spacing:-.01em;color:var(--ink);margin-bottom:12px}
+
+/* Offer: two blocks, one in paper and one in navy */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{display:flex;flex-direction:column;background:var(--paper-deep);padding:clamp(24px,2.6vw,40px)}
+.card+.card{background:var(--navy);color:var(--paper)}
+.card h3{font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.card .price{font-style:normal;font-size:var(--t-figure);line-height:.82;letter-spacing:-.04em;color:inherit;margin:clamp(28px,3.4vw,56px) 0 0 -.04em}
+.card .price+.muted{font-family:var(--sans);font-weight:500;font-size:clamp(18px,1.5vw,21px);line-height:1.3;color:inherit;margin-top:18px}
+.card ul{margin:32px 0 36px}
+.card li{padding:10px 0;border-top:1px solid var(--line)}
+.card+.card li{border-color:var(--line-on-navy)}
+.card .btn{margin-top:auto;align-self:flex-start}
+.card+.card .btn{background:var(--paper);color:var(--navy);border-color:var(--paper)}
+.card+.card .btn:hover{background:transparent;color:var(--paper)}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:40px 40px;counter-reset:step}
+.steps li{counter-increment:step}
+.steps li::before{content:counter(step);display:grid;place-items:center;width:1.5em;height:1.5em;font-family:var(--serif);font-size:clamp(40px,3.6vw,56px);line-height:1;background:var(--navy);color:var(--paper);margin-bottom:22px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:clamp(32px,4vw,56px)!important;padding-top:clamp(24px,3vw,40px);border-top:1.5px solid var(--ink)}
+.pair h3{margin-bottom:14px}
+
+/* Sample documents */
+.docs{margin-top:36px!important}
+.docs a{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:16px 0 18px;border-top:1.5px solid var(--ink);text-decoration:none;font-family:var(--serif);font-size:var(--t-doc);line-height:1.05;letter-spacing:-.01em;transition:color .2s}
+.docs a:last-child{border-bottom:1.5px solid var(--ink)}
+.docs a::after{content:"\2193";font-style:normal;transition:transform .18s}
+.docs a:hover{color:var(--navy)}
+.docs a:hover::after{transform:translateY(4px)}
+
+/* Prose list and closing aside */
+.ruled{border-bottom:1px solid var(--line);max-width:44em;list-style:none;padding-left:0}
+.ruled li{position:relative;padding:12px 0 12px 34px;border-top:1px solid var(--line)}
+.ruled li::before{content:"";position:absolute;left:4px;top:calc(12px + .74em);width:12px;height:3px;background:var(--navy)}
+.aside{font-family:var(--serif);font-size:var(--t-quote);line-height:1.12;letter-spacing:-.01em;background:var(--navy);color:var(--paper)!important;max-width:none!important;padding:clamp(24px,3vw,44px);margin-top:clamp(40px,5vw,72px)!important}
+section.tint{background:var(--paper-deep)}
+
+/* Tables */
+table{width:100%;border-collapse:collapse;font-size:17px}
+th{text-align:left;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:0 20px 12px 0;border-bottom:1.5px solid var(--ink)}
+td{padding:11px 20px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{width:38%;font-weight:500}
+th:last-child,td:last-child{padding-right:0}
+
+/* Sample answer: a sheet of white paper on the page */
+.sample{background:var(--white);padding:clamp(20px,3vw,48px);margin-top:28px!important;border-top:3px solid var(--navy)}
+.sample>*+*{margin-top:18px}
+.sample h3{font-size:clamp(34px,3.6vw,56px);margin-bottom:clamp(20px,2.4vw,36px)}
+.sample strong{font-weight:600}
+.sample table{margin:30px 0}
+.sample+h3{margin-top:clamp(48px,6vw,88px)}
+h3+table{margin-top:22px}
+
+/* Sample pack page images */
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px!important}
+.shots img{display:block;width:100%;height:auto;background:var(--white);border:1px solid var(--line)}
+.shots+h3{margin-top:clamp(48px,6vw,88px)}
+table+.btn{margin-top:36px}
+
+/* Plain document pages */
+.page-privacy .hero{padding-bottom:clamp(110px,9.5vw,156px)}
+.doc{padding-top:0}
+.doc h3{margin-top:clamp(36px,4vw,56px)}
+.doc h3+p{margin-top:12px}
+
+/* Closing navy block */
+.close{background:var(--navy);color:var(--paper);position:relative;overflow:hidden}
+.close section{padding-top:clamp(40px,4.4vw,72px);padding-bottom:200px}
+.close section>.wrap{display:block}
+.close h2::before{background:var(--paper)}
+.close h2{color:var(--soft-on-navy);margin-bottom:clamp(18px,2vw,30px)}
+.close .body p{font-family:var(--serif);font-size:var(--t-contact);line-height:.98;letter-spacing:-.022em;max-width:none}
+.close .body a{text-decoration-thickness:.03em;text-underline-offset:.12em}
+.close .body a:hover{text-decoration-thickness:.07em}
+.close .flourish{stroke:var(--paper);bottom:auto;top:auto;margin-top:-188px;position:relative;display:block;margin-left:auto;right:auto;float:right}
+.close .flourish path{animation:none;stroke-dashoffset:0}
+footer{clear:both;border-top:1px solid var(--line-on-navy)}
+footer .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:14px 40px;flex-wrap:wrap;padding-top:24px;padding-bottom:36px;font-size:13px;color:var(--soft-on-navy)}
+footer .brand{color:var(--paper)}
+footer .brand .m{background:var(--paper);color:var(--navy);width:36px;height:36px;font-size:16px}
+footer .brand .w{font-size:13px}
+
+
+@media (max-width:900px){
+  .hero .lead,.hero .btn{grid-column:1/-1}
+  h2,.body{grid-column:1/-1}
+  h2{margin-bottom:22px}
+  .schedule .row{grid-template-columns:1fr;grid-template-areas:"when" "title" "desc" "link"}
+  .schedule .more{justify-self:start;margin:24px 0 0}
+  .schedule .price,.schedule .price+.muted{justify-self:start}
+  .schedule .price{margin-top:22px;font-size:54px}
+  .schedule .price+.muted{margin-top:6px}
+  .cards,.steps,.pair,.principles{grid-template-columns:1fr}
+  .pair>*+*{margin-top:40px}
+  .shots{grid-template-columns:1fr}
+  td:first-child{width:42%}
+  .flourish{width:1150px;height:144px}
+  .hero{padding-bottom:168px}
+  .close .flourish{margin-top:-152px}
+  .close section{padding-bottom:160px}
+}
+@media (max-width:520px){
+  body{font-size:17px}
+  .brand{gap:10px}.brand .m{width:34px;height:34px;font-size:15px}.brand .w{font-size:12px;letter-spacing:.24em}
+  nav{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.flourish path{animation:none;stroke-dashoffset:0}}
+
+/* Accent: burnt orange, used in three places only (graphics, never body text). 3.8:1 on paper, 3.6:1 on navy. */
+:root{--accent:#c4552b}
+.flourish,.close .flourish{stroke:var(--accent)}
+.ruled li::before{background:var(--accent)}
+nav a:hover,nav a[aria-current]{border-bottom-color:var(--accent);border-bottom-width:2px}
+.close .body a{overflow-wrap:anywhere}
+/* Home service list: same navy highlight as the service page heroes; accent marks the label and the link arrow */
+.schedule h3 em{font-style:normal;background:var(--navy);color:var(--paper);padding:0 .12em .04em;margin:0 .02em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.schedule .row:hover h3{color:var(--ink)}
+.when{display:flex;align-items:center;gap:10px}
+.when::before{content:"";width:8px;height:8px;background:var(--accent);flex:none}
+.more::after{color:var(--accent)}
+.schedule h3{line-height:1.13}
+/* Nav: orange underline grows in on hover and marks the current page */
+nav a{position:relative;border-bottom:0!important;transition:color .18s}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
+nav a:hover::after,nav a[aria-current]::after{transform:scaleX(1)}
+nav a:hover{color:var(--navy)}
+/* Mobile: nav becomes a ruled tab bar under the logo, with a tight gap to the hero */
+@media (max-width:700px){
+  header .wrap{row-gap:16px;padding-top:20px;padding-bottom:0}
+  nav{width:100%;justify-content:space-between;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px}
+  nav a{padding:13px 0 12px;color:var(--grey)}
+  nav a[aria-current]{color:var(--navy);font-weight:600}
+  nav a::after{bottom:-1px}
+  .hero{padding-top:24px}
+}
+@media (prefers-reduced-motion:reduce){nav a::after{transition:none}}
+/* Contact us: compact navy button in the nav, paper button in the closing block */
+nav{align-items:center}
+nav a.cta{background:var(--navy);color:var(--paper);padding:9px 16px;font-weight:600;transition:background .18s}
+nav a.cta::after{display:none}
+nav a.cta:hover{background:var(--accent);color:var(--white)}
+.close .body .cta-row{font-family:var(--sans);font-size:15px;line-height:1;margin-top:clamp(24px,3vw,40px)}
+.btn-light{background:var(--paper);color:var(--navy);border-color:var(--paper)}
+.btn-light::after{color:var(--accent)}
+.btn-light:hover{background:transparent;color:var(--paper)}
+@media (max-width:700px){
+  nav{font-size:13px}
+  nav a.cta{padding:7px 11px;color:var(--paper)}
+  nav .us{display:none}
+}
+.close .body .hint{font-family:var(--sans);font-size:var(--t-lead);line-height:1.5;letter-spacing:0;color:var(--soft-on-navy);max-width:36em;margin-top:18px}
+.close .body .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.close .body .addr{font-size:15px;color:var(--soft-on-navy)}
+.close .body .addr a{color:var(--paper);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;overflow-wrap:anywhere}
+/* Service page heroes: headline scales with window height so the pen line stays on the first screen */
+:root{--t-display-s:clamp(38px,min(5.2vw,8.8vh),88px)}
+.page-tenders h1,.page-management-packs h1{font-size:var(--t-display-s)}
+.hero .btn{margin-top:clamp(20px,3vh,32px)}
+
+/* copy v3: second hero button on brokers */
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px 16px;justify-self:start;margin-top:clamp(20px,3vh,32px)}
+.hero-ctas .btn{margin-top:0}
+.btn-ghost{background:transparent;color:var(--navy)}
+.btn-ghost:hover{background:var(--navy);color:var(--paper)}
+.sample-intro{margin-top:clamp(56px,7vw,96px)!important}
