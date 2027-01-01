@@ -189,3 +189,24 @@ footer .brand .w{font-size:13px}
   .docs{grid-template-columns:1fr 1fr;gap:24px 16px}
   .shots{grid-template-columns:1fr}
 }
+
+/* Proof: one worked example per service, marked up in pen */
+.fig{max-width:44em}
+.fig td:first-child{width:auto}
+.fig td:nth-child(2),.fig th:nth-child(2),.nums td:not(:first-child),.nums th:not(:first-child){text-align:right;white-space:nowrap}
+.fig:not(.nums) td:nth-child(2),.fig:not(.nums) th:nth-child(2){padding-right:36px}
+.fig .sum td{font-weight:600;border-bottom:2px solid var(--navy)}
+.ring{display:inline-block;position:relative}
+.ring::after{content:"";position:absolute;inset:-9px -14px;background:url(/assets/pen-ring.svg) no-repeat 0 0/100% 100%;pointer-events:none}
+.pen-note{font-weight:600;color:var(--navy)}
+.chart{display:block;width:100%;max-width:44em;height:auto;margin-top:28px!important;font:500 16px var(--sans)}
+.marked{border:1px solid var(--line);padding:clamp(20px,3vw,40px);max-width:44em}
+.marked p{font-size:20px;line-height:1.75}
+.marked .u{background:url(/assets/pen-link.svg) no-repeat 0 100%/100% 7px;padding-bottom:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.marked sup{font-size:14px;font-weight:600;margin-left:2px}
+.marked .score .ring{margin-left:16px}
+.marked .score{margin-top:22px;font-family:var(--serif);font-size:25px;color:var(--navy)}
+details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600;color:var(--navy)}
+details h3{margin-top:40px}
+@media (max-width:700px){.chart{font-size:30px}.fig{font-size:16px}.fig td,.fig th{padding-right:12px}.fig:not(.nums) td:nth-child(2),.fig:not(.nums) th:nth-child(2){padding-right:18px}}
