@@ -227,3 +227,16 @@ button.btn{cursor:pointer;font-family:inherit}
 .calc td{vertical-align:middle}
 @media (max-width:700px){.gaps td:not(:first-child){white-space:normal}.gaps td,.gaps th{padding-right:8px}.calc th{white-space:normal!important;vertical-align:bottom}.calc input[type=number]{width:3.9em;padding:7px 5px}.calc td,.calc th{padding-right:8px}}
 @media print{.masthead,.close,.noprint,#questions,#result .btn{display:none!important}body{font-size:12pt}section{padding:10pt 0;break-inside:avoid}h2,.body{grid-column:1/-1}}
+/* Tenders: example score sheet in the hero */
+.sheet{align-self:end;background:var(--white);color:var(--ink,#111);padding:clamp(20px,2.4vw,34px) clamp(18px,2.4vw,34px) clamp(24px,3vw,44px)}
+.sheet table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.4}
+.sheet caption{text-align:left;font-family:var(--serif);font-size:25px;color:var(--navy);padding-bottom:14px}
+.sheet caption span{display:block;font-family:"Hanken Grotesk",sans-serif;font-size:14px;color:var(--grey);margin-top:2px}
+.sheet th,.sheet td{text-align:left;vertical-align:top;padding:13px 14px 13px 0;border-bottom:1px solid var(--line);font-weight:400}
+.sheet thead th{font-size:14px;color:var(--grey);padding:6px 14px 8px 0;border-bottom:2px solid var(--navy)}
+.sheet tbody th{font-weight:600;color:var(--navy)}
+.sheet td:nth-child(2){white-space:nowrap;font-weight:600;padding-right:26px}
+.sheet tr>:last-child{padding-right:0}
+.sheet tr:last-child>*{border-bottom:0}
+.sheet .ring::after{inset:-7px -11px}
+@media(max-width:899px){.sheet{margin:0 0 36px;padding:20px 18px}.sheet table{font-size:15px}}
