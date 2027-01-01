@@ -240,3 +240,26 @@ button.btn{cursor:pointer;font-family:inherit}
 .sheet tr:last-child>*{border-bottom:0}
 .sheet .ring::after{inset:-7px -11px}
 @media(max-width:899px){.sheet{margin:0 0 36px;padding:20px 18px}.sheet table{font-size:15px}}
+
+/* Sample score report: wide tables that stack on phones */
+.stack td:first-child{width:auto}
+.scores td:first-child{width:27%}
+.scores th:nth-child(n+2):nth-child(-n+6),.scores td:nth-child(n+2):nth-child(-n+6){text-align:right}
+.scores th{vertical-align:bottom;white-space:normal}
+.scores th:last-child,.scores td:last-child{padding-left:20px;width:27%}
+.stack .sum td{font-weight:600;border-bottom:2px solid var(--navy)}
+.risks td:nth-child(1){width:7%}.risks td:nth-child(2){width:25%}
+.stack+p{margin-top:24px}
+.scored-q>*+*{margin-top:18px}
+.body>.scored-q+.scored-q{margin-top:64px}
+@media (max-width:800px){
+  .stack thead{display:none}
+  .stack,.stack tbody,.stack tr,.stack td{display:block;width:auto!important}
+  .stack tr{border-bottom:1px solid var(--line);padding:18px 0}
+  .stack tr:first-child{border-top:2px solid var(--navy)}
+  .stack td,.stack .sum td{border:0;padding:4px 0!important;text-align:left!important}
+  .stack td:first-child{font-weight:600;color:var(--navy);padding-bottom:8px!important}
+  .stack td:not(:first-child)::before{content:attr(data-l);display:block;font-size:15px;font-weight:400;color:var(--grey)}
+  .scores td:nth-child(n+2):nth-child(-n+6){display:flex;justify-content:space-between;gap:16px}
+  .scores td.none{display:none!important}
+}
